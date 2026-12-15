@@ -74,7 +74,6 @@ docs/                      screenshots used in this README
 - Tasks are identified by their position in the list, not by a stable id, and cannot be edited after creation.
 - No input validation: an empty description can be saved.
 - `src/App.test.js` is still the Create React App placeholder test and fails; there are no real tests.
-- The `homepage` field in `package.json` points to `/taskapp/`, but the repository is named `mohammad-zaeem-taskapp`; it needs updating before the next `npm run deploy`, or the deployed asset paths will be wrong.
 - Create React App is no longer maintained; a new project today would use Vite.
 
 ## License
