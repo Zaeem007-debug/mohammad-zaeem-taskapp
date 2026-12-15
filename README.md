@@ -1,77 +1,82 @@
-# Getting Started with Create React App
+# Task App (React)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A small single-page to-do app built with React, React Router and React Bootstrap, with tasks saved in the browser's localStorage.
 
-## Available Scripts
+Built in July 2024 as a learning project, when I was getting into React during my frontend work. It is intentionally small: there is no backend and no user accounts.
 
-In the project directory, you can run:
+Live version (GitHub Pages): https://zaeem007-debug.github.io/mohammad-zaeem-taskapp/
+Walkthrough video: https://www.loom.com/share/20ed0068f77342d9b127098687c26973
 
-### `npm start`
+## Screenshots
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Task list:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+![Task list](docs/task-list.png)
 
-### `npm test`
+Adding a task:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+![Add task form](docs/add-task.png)
 
-### `npm run build`
+## Features
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Add a task with a description and an initial status (Completed or Incomplete).
+- Each task records the date and time it was created.
+- Toggle a task between complete and incomplete.
+- Delete a task.
+- Tasks persist across page reloads via `localStorage` (per browser, no server).
+- Two routes (`/` for the list, `/addTask` for the form) plus a "Page not found" route, using `HashRouter` so it works on GitHub Pages.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Tech stack
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- React 18 (Create React App / `react-scripts` 5)
+- React Router 6
+- React Bootstrap 2 and Bootstrap 5, plus a CSS module for layout
+- `gh-pages` for deployment
 
-### `npm run eject`
+## Running locally
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Requires Node.js (tested with Node 22) and npm.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm install
+npm start          # development server on http://localhost:3000
+npm run build      # production build into build/
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Deploying to GitHub Pages: `npm run deploy` builds the app and pushes `build/` to the `gh-pages` branch.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Project structure
 
-## Learn More
+```
+public/                    static HTML shell and icons
+src/
+  index.js                 entry point, wraps the app in HashRouter, loads Bootstrap CSS
+  App.js                   renders the router
+  components/
+    RouterSetup.js         route table: /, /addTask, and a catch-all
+    TaskList.js            list view: toggle status, delete, saves to localStorage
+    AddTask.js             form: description + status toggle, appends to localStorage
+    NotFound.js            fallback page
+    AddTask.module.css     shared card layout
+docs/                      screenshots used in this README
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## What I learned
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- Structuring a small React app into routed components.
+- Managing state with `useState`/`useEffect` and persisting it to `localStorage`.
+- Using a component library (React Bootstrap) for forms, toggle buttons and lists.
+- Why `HashRouter` is needed for client-side routing on GitHub Pages, and deploying with `gh-pages`.
 
-### Code Splitting
+## Known limitations
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+- Data lives only in the current browser's `localStorage`; there is no backend, sync or login.
+- Tasks are identified by their position in the list, not by a stable id, and cannot be edited after creation.
+- No input validation: an empty description can be saved.
+- `src/App.test.js` is still the Create React App placeholder test and fails; there are no real tests.
+- The `homepage` field in `package.json` points to `/taskapp/`, but the repository is named `mohammad-zaeem-taskapp`; it needs updating before the next `npm run deploy`, or the deployed asset paths will be wrong.
+- Create React App is no longer maintained; a new project today would use Vite.
 
-### Analyzing the Bundle Size
+## License
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-
-
-### VIDEO LINK OF WORKING PROJECT
-https://www.loom.com/share/20ed0068f77342d9b127098687c26973
-
-### Working Site UrL
-https://zaeem007-debug.github.io/mohammad-zaeem-taskapp/
+MIT, see [LICENSE](LICENSE).
