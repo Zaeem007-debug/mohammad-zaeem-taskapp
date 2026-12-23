@@ -9,10 +9,6 @@ import { Link } from 'react-router-dom';
 const AddTask = () => {
     const [description, setDescription] = useState('');
     const [radioValue, setRadioValue] = useState('2');
-    const [tasks, setTasks] = useState(() => {
-      const storedTasks = JSON.parse(localStorage.getItem('tasks'));
-      return storedTasks || [];
-    });
     const navigate = useNavigate();
 
     const radios = [
@@ -23,8 +19,11 @@ const AddTask = () => {
   
     const handleSubmit = (e) => {
       e.preventDefault();
+      const trimmed = description.trim();
+      if (!trimmed) return;
+      const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
       const newTask = {
-        description,
+        description: trimmed,
         completed: radioValue === '1',
         time: new Date().toLocaleString()
       };
@@ -55,11 +54,13 @@ const AddTask = () => {
             ))}
           </ButtonGroup>
             <br />
-            <Form.Label>Description</Form.Label>
+            <Form.Label htmlFor="task-description">Description</Form.Label>
             <Form.Control
+              id="task-description"
               as="textarea"
               value={description}
               placeholder='Please enter task description'
+              required
               onChange={(e) => setDescription(e.target.value)}
             />
             <br />
