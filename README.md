@@ -1,5 +1,7 @@
 # Task App (React)
 
+[![CI](https://github.com/Zaeem007-debug/mohammad-zaeem-taskapp/actions/workflows/ci.yml/badge.svg)](https://github.com/Zaeem007-debug/mohammad-zaeem-taskapp/actions/workflows/ci.yml)
+
 A small single-page to-do app built with React, React Router and React Bootstrap, with tasks saved in the browser's localStorage.
 
 Built in July 2024 as a learning project, when I was getting into React during my frontend work. It is intentionally small: there is no backend and no user accounts.
@@ -19,7 +21,7 @@ Adding a task:
 
 ## Features
 
-- Add a task with a description and an initial status (Completed or Incomplete).
+- Add a task with a description and an initial status (Completed or Incomplete). Empty or space-only descriptions are refused.
 - Each task records the date and time it was created.
 - Toggle a task between complete and incomplete.
 - Delete a task.
@@ -40,8 +42,11 @@ Requires Node.js (tested with Node 22) and npm.
 ```bash
 npm install
 npm start          # development server on http://localhost:3000
+npm test           # tests (React Testing Library), interactive watch mode
 npm run build      # production build into build/
 ```
+
+Every push and pull request runs the tests and a production build in GitHub Actions (`.github/workflows/ci.yml`).
 
 Deploying to GitHub Pages: `npm run deploy` builds the app and pushes `build/` to the `gh-pages` branch.
 
@@ -58,6 +63,7 @@ src/
     AddTask.js             form: description + status toggle, appends to localStorage
     NotFound.js            fallback page
     AddTask.module.css     shared card layout
+  App.test.js              tests: empty list, add, validation, toggle, delete, not-found route
 docs/                      screenshots used in this README
 ```
 
@@ -66,14 +72,13 @@ docs/                      screenshots used in this README
 - Structuring a small React app into routed components.
 - Managing state with `useState`/`useEffect` and persisting it to `localStorage`.
 - Using a component library (React Bootstrap) for forms, toggle buttons and lists.
+- Testing user flows with React Testing Library (typing, clicking, routing with `MemoryRouter`) and running them in CI.
 - Why `HashRouter` is needed for client-side routing on GitHub Pages, and deploying with `gh-pages`.
 
 ## Known limitations
 
 - Data lives only in the current browser's `localStorage`; there is no backend, sync or login.
 - Tasks are identified by their position in the list, not by a stable id, and cannot be edited after creation.
-- No input validation: an empty description can be saved.
-- `src/App.test.js` is still the Create React App placeholder test and fails; there are no real tests.
 - Create React App is no longer maintained; a new project today would use Vite.
 
 ## License

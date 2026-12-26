@@ -42,6 +42,7 @@ function TaskList () {
           </Link>
         </header>
         <br/>
+        {tasks.length === 0 && <p>No tasks yet. Add your first one.</p>}
         <ListGroup>
           {tasks.map((task, index) => (
             <ListGroup.Item key={index}>
